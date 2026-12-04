@@ -1,11 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <rect width="24" height="24" rx="5" fill="#211f1b"/>
-  <g fill="#f5efe3">
-    <rect x="5" y="5" width="5" height="5" rx="1"/>
-    <rect x="14" y="14" width="5" height="5" rx="1"/>
-  </g>
-  <g fill="none" stroke="#f5efe3" stroke-width="1.6">
-    <rect x="14" y="5" width="5" height="5" rx="1"/>
-    <rect x="5" y="14" width="5" height="5" rx="1"/>
-  </g>
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #e8dcc8; }
+    }
+    rect { fill: #2c2416; }
+  </style>
+  <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+  <rect x="14" y="3" width="7" height="7" rx="1.5" opacity="0.3"/>
+  <rect x="3" y="14" width="7" height="7" rx="1.5" opacity="0.3"/>
+  <rect x="14" y="14" width="7" height="7" rx="1.5"/>
 </svg>

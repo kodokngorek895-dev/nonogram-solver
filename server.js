@@ -18,7 +18,77 @@ const types = {
   '.webmanifest': 'application/manifest+json',
 };
 
+// Storage for submissions (in-memory for demo)
+const submissions = [];
+
+async function handleSubmit(req, res) {
+  let body = '';
+  
+  for await (const chunk of req) {
+    body += chunk.toString();
+    if (body.length > 1e6) {
+      res.writeHead(413).end('Payload too large');
+      return;
+    }
+  }
+
+  try {
+    const data = JSON.parse(body);
+    
+    // Validate submission
+    if (!data.solution || !data.width || !data.height) {
+      res.writeHead(400, { 'Content-Type': 'application/json' }).end(
+        JSON.stringify({ success: false, message: 'Missing required fields' })
+      );
+      return;
+    }
+
+    // Calculate a simple score (based on completion speed)
+    const timeBonus = Math.max(0, 300 - data.time); // 5 minutes base
+    const score = Math.floor(100 + (timeBonus / 10));
+
+    // Store submission
+    const submission = {
+      id: submissions.length + 1,
+      timestamp: new Date().toISOString(),
+      ...data,
+      score
+    };
+    submissions.push(submission);
+
+    console.log('Submission received:', submission.id, 'Score:', score);
+
+    res.writeHead(200, { 'Content-Type': 'application/json' }).end(
+      JSON.stringify({ 
+        success: true, 
+        score: score,
+        id: submission.id 
+      })
+    );
+  } catch (error) {
+    console.error('Submit error:', error);
+    res.writeHead(400, { 'Content-Type': 'application/json' }).end(
+      JSON.stringify({ success: false, message: 'Invalid JSON' })
+    );
+  }
+}
+
 const server = createServer(async (req, res) => {
+  // Handle API requests
+  if (req.url === '/api/submit' && req.method === 'POST') {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    
+    if (req.method === 'OPTIONS') {
+      res.writeHead(200).end();
+      return;
+    }
+    
+    return handleSubmit(req, res);
+  }
+
+  // Handle static files
   const url = new URL(req.url, 'http://' + req.headers.host);
   let pathname = decodeURIComponent(url.pathname);
   if (pathname.endsWith('/')) pathname += 'index.html';
@@ -55,3 +125,4 @@ server.listen(port, host, () => {
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => server.close(() => process.exit(0)));
 }
+
