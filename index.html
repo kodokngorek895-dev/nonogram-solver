@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Nonogram — a picture logic puzzle</title>
+    <meta
+      name="description"
+      content="Fill the grid from the numbers. A calm, hand-made nonogram (picross) puzzle for five minutes or fifty."
+    />
+    <meta name="theme-color" content="#f5efe3" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/src/game.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the puzzle</a>
+
+    <header class="topbar">
+      <a class="brand" href="#/" data-nav="home" aria-label="Nonogram, back to the start">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor" stroke="none" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="brand-word">Nonogram</span>
+      </a>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="sound-toggle" type="button" aria-pressed="true" title="Sound on">
+          <span class="icon-sound" aria-hidden="true"></span>
+          <span class="sr-only">Toggle sound</span>
+        </button>
+        <button class="icon-btn" id="theme-toggle" type="button" title="Switch to dark">
+          <span class="icon-theme" aria-hidden="true"></span>
+          <span class="sr-only">Toggle dark mode</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1"></main>
+    <div id="modal-root"></div>
+
+    <noscript>
+      <p class="noscript">This puzzle needs JavaScript. Turn it on and reload the page.</p>
+    </noscript>
+  </body>
+</html>

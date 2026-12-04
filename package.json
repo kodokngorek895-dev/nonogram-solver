@@ -1,0 +1,15 @@
+{
+  "name": "nonogram",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A hand-crafted nonogram (picross) puzzle game.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
